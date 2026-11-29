@@ -1,0 +1,172 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.okocraft.box",
+    "module": "box-stick-feature",
+    "version": "6.0.0-rc.9",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "dev.siroshun.configapi",
+          "module": "configapi-format-yaml",
+          "version": {
+            "requires": "5.0.0-rc.2"
+          },
+          "excludes": [
+            {
+              "group": "org.yaml",
+              "module": "snakeyaml"
+            }
+          ]
+        },
+        {
+          "group": "dev.siroshun.event4j",
+          "module": "event4j-tree",
+          "version": {
+            "requires": "4.1.0"
+          }
+        },
+        {
+          "group": "dev.siroshun.mcmsgdef",
+          "module": "mcmsgdef",
+          "version": {
+            "requires": "1.3.0"
+          }
+        },
+        {
+          "group": "io.papermc.paper",
+          "module": "paper-api",
+          "version": {
+            "requires": "26.3.build.262-stable"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "box-stick-feature-6.0.0-rc.9.jar",
+          "url": "box-stick-feature-6.0.0-rc.9.jar",
+          "size": 66057,
+          "sha512": "7da13e3963a1fef9c3eeb8048327007d6ae5ff3cef57487f34195eb7a28d7063e4eae54970b6ccbcbd11541acd2967253d9b57b364e9618c07222e4edb521c5c",
+          "sha256": "51b8d9ec6bfe65c4a429447a7d32f1cf1f63218426e6a7133cb6d772e0855ade",
+          "sha1": "e1262c59c1078846780d26dbfd3f983f96a2c500",
+          "md5": "596fb6451ea820ea64cfaa8440e1b67e"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "dev.siroshun.configapi",
+          "module": "configapi-serialization-record",
+          "version": {
+            "requires": "5.0.0-rc.2"
+          }
+        },
+        {
+          "group": "dev.siroshun.configapi",
+          "module": "configapi-format-yaml",
+          "version": {
+            "requires": "5.0.0-rc.2"
+          },
+          "excludes": [
+            {
+              "group": "org.yaml",
+              "module": "snakeyaml"
+            }
+          ]
+        },
+        {
+          "group": "dev.siroshun.event4j",
+          "module": "event4j-tree",
+          "version": {
+            "requires": "4.1.0"
+          }
+        },
+        {
+          "group": "dev.siroshun.mcmsgdef",
+          "module": "mcmsgdef",
+          "version": {
+            "requires": "1.3.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "box-stick-feature-6.0.0-rc.9.jar",
+          "url": "box-stick-feature-6.0.0-rc.9.jar",
+          "size": 66057,
+          "sha512": "7da13e3963a1fef9c3eeb8048327007d6ae5ff3cef57487f34195eb7a28d7063e4eae54970b6ccbcbd11541acd2967253d9b57b364e9618c07222e4edb521c5c",
+          "sha256": "51b8d9ec6bfe65c4a429447a7d32f1cf1f63218426e6a7133cb6d772e0855ade",
+          "sha1": "e1262c59c1078846780d26dbfd3f983f96a2c500",
+          "md5": "596fb6451ea820ea64cfaa8440e1b67e"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "box-stick-feature-6.0.0-rc.9-javadoc.jar",
+          "url": "box-stick-feature-6.0.0-rc.9-javadoc.jar",
+          "size": 4227465,
+          "sha512": "e0b42d6948c3bdcae1d95f2052ef41307bc169a6e2d17b7577ad73b316e4554bb15021d6036282293f634596cbafc77130f57e6325cbe3feafe552971dbc11cc",
+          "sha256": "694723bef383b4d9f91124bb3bac8153e426ec47b70fa228c86a5c76f25a068a",
+          "sha1": "f19800bc0705d71f551d2e80582e52b3127f7c7f",
+          "md5": "7bf6b195155be7471c9b82320354903c"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "box-stick-feature-6.0.0-rc.9-sources.jar",
+          "url": "box-stick-feature-6.0.0-rc.9-sources.jar",
+          "size": 24709,
+          "sha512": "40785966f6595e77b688a9cbceb01ec129a7c7575c2d8d4eb88bb440f42b1abf04d8f7255bd1c0b0f0e0ef408f9b93100aa137bd2d1bcd5950a30685ee761716",
+          "sha256": "3a8b89260b3fbf3102e6828888342d8210e2d4eb2ac26cc3867b29f9e40d6873",
+          "sha1": "691cfa3df75d44480f923f13c2c2f93d2b96ef61",
+          "md5": "36d83b92cfe13ca0ac73573463822bc4"
+        }
+      ]
+    }
+  ]
+}

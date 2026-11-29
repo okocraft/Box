@@ -1,0 +1,172 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.okocraft.box",
+    "module": "box-autostore-feature",
+    "version": "6.0.0-rc.9",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "dev.siroshun.configapi",
+          "module": "configapi-format-yaml",
+          "version": {
+            "requires": "5.0.0-rc.2"
+          },
+          "excludes": [
+            {
+              "group": "org.yaml",
+              "module": "snakeyaml"
+            }
+          ]
+        },
+        {
+          "group": "dev.siroshun.event4j",
+          "module": "event4j-tree",
+          "version": {
+            "requires": "4.1.0"
+          }
+        },
+        {
+          "group": "dev.siroshun.mcmsgdef",
+          "module": "mcmsgdef",
+          "version": {
+            "requires": "1.3.0"
+          }
+        },
+        {
+          "group": "io.papermc.paper",
+          "module": "paper-api",
+          "version": {
+            "requires": "26.3.build.262-stable"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "box-autostore-feature-6.0.0-rc.9.jar",
+          "url": "box-autostore-feature-6.0.0-rc.9.jar",
+          "size": 58348,
+          "sha512": "41e9cff3263e898d4d56949dc9ea70f948d2bd0ed900ca0daa24454d101c7b173f3493227bf5539d994e2e2cae9e5597006982920f09578a8abb92013cd09ce0",
+          "sha256": "a5aa859ad66db1fc9ff127735b6ade30c6e5194f3c94dd3bf8fdefbe2137f401",
+          "sha1": "4c156b83de3b9334de585b9694a85992e98af95a",
+          "md5": "fde910cecfbc529399f31b1a7a207cea"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "dev.siroshun.configapi",
+          "module": "configapi-serialization-record",
+          "version": {
+            "requires": "5.0.0-rc.2"
+          }
+        },
+        {
+          "group": "dev.siroshun.configapi",
+          "module": "configapi-format-yaml",
+          "version": {
+            "requires": "5.0.0-rc.2"
+          },
+          "excludes": [
+            {
+              "group": "org.yaml",
+              "module": "snakeyaml"
+            }
+          ]
+        },
+        {
+          "group": "dev.siroshun.event4j",
+          "module": "event4j-tree",
+          "version": {
+            "requires": "4.1.0"
+          }
+        },
+        {
+          "group": "dev.siroshun.mcmsgdef",
+          "module": "mcmsgdef",
+          "version": {
+            "requires": "1.3.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "box-autostore-feature-6.0.0-rc.9.jar",
+          "url": "box-autostore-feature-6.0.0-rc.9.jar",
+          "size": 58348,
+          "sha512": "41e9cff3263e898d4d56949dc9ea70f948d2bd0ed900ca0daa24454d101c7b173f3493227bf5539d994e2e2cae9e5597006982920f09578a8abb92013cd09ce0",
+          "sha256": "a5aa859ad66db1fc9ff127735b6ade30c6e5194f3c94dd3bf8fdefbe2137f401",
+          "sha1": "4c156b83de3b9334de585b9694a85992e98af95a",
+          "md5": "fde910cecfbc529399f31b1a7a207cea"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "box-autostore-feature-6.0.0-rc.9-javadoc.jar",
+          "url": "box-autostore-feature-6.0.0-rc.9-javadoc.jar",
+          "size": 4172297,
+          "sha512": "6620a96d44160a1d167e712b62dc7e114d0e868a7b073b889a93898954611739968dd5219152e95236b3dea6c5e731149d1e2e02c58b44bc435d94666929f1a1",
+          "sha256": "041e4f6c530fadc42070108f920d30300b8d7b561b444d624af245e0ac8e29d3",
+          "sha1": "eb346fb4acd80ac810cbc71acab2f1e30a283240",
+          "md5": "8fb5147c8b6893145a0cf6f0692ce10b"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "box-autostore-feature-6.0.0-rc.9-sources.jar",
+          "url": "box-autostore-feature-6.0.0-rc.9-sources.jar",
+          "size": 28862,
+          "sha512": "ffd195e83d353aff55683f0770a5e029a735dcf32258b7dfd920ff57bade5e2359c653d794c0875adffcc5df00642663b19c928296d82f6c39b8a33b1f219f98",
+          "sha256": "7977804efede4907ba88919e951ecaa9974061eea45958d41af718fbb81a5c0a",
+          "sha1": "a423ba4c3f6249f1b15ae177dd231f1514b5674c",
+          "md5": "f514faf52916a9b5e1e3aab1f5014de9"
+        }
+      ]
+    }
+  ]
+}

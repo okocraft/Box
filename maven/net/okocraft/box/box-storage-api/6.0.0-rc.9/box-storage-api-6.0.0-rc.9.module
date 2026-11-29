@@ -1,0 +1,213 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.okocraft.box",
+    "module": "box-storage-api",
+    "version": "6.0.0-rc.9",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "dev.siroshun.configapi",
+          "module": "configapi-format-yaml",
+          "version": {
+            "requires": "5.0.0-rc.2"
+          },
+          "excludes": [
+            {
+              "group": "org.yaml",
+              "module": "snakeyaml"
+            }
+          ]
+        },
+        {
+          "group": "dev.siroshun.event4j",
+          "module": "event4j-tree",
+          "version": {
+            "requires": "4.1.0"
+          }
+        },
+        {
+          "group": "dev.siroshun.mcmsgdef",
+          "module": "mcmsgdef",
+          "version": {
+            "requires": "1.3.0"
+          }
+        },
+        {
+          "group": "io.papermc.paper",
+          "module": "paper-api",
+          "version": {
+            "requires": "26.3.build.262-stable"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "box-storage-api-6.0.0-rc.9.jar",
+          "url": "box-storage-api-6.0.0-rc.9.jar",
+          "size": 56653,
+          "sha512": "d262d384c1f902fd09c7ca3a430633a6e311c963dda556af8f73dd2d8ff688f2a63b7c1af5e7cbb21a5524d997d8d4bd27caca3d58c3589ca4ba7d95a54279fe",
+          "sha256": "bdc6fb839ab330c9320ca9c4b694ba3b8c7fff8fcc72abe9161bdd0b16e15f75",
+          "sha1": "0cc2abdf39da686a6fa5f0baed8b62d7a2bdadce",
+          "md5": "d39316b0442ee45c3c0c06e348a9a338"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "net.okocraft.box",
+          "module": "box-api",
+          "version": {
+            "requires": "6.0.0-rc.9"
+          }
+        },
+        {
+          "group": "net.okocraft.box",
+          "module": "box-item-provider",
+          "version": {
+            "requires": "6.0.0-rc.9"
+          }
+        },
+        {
+          "group": "dev.siroshun.configapi",
+          "module": "configapi-codec",
+          "version": {
+            "requires": "5.0.0-rc.2"
+          }
+        },
+        {
+          "group": "dev.siroshun.codec4j",
+          "module": "codec4j-io-gson",
+          "version": {
+            "requires": "0.2.0-beta.6"
+          },
+          "excludes": [
+            {
+              "group": "com.google.code.gson",
+              "module": "gson"
+            }
+          ]
+        },
+        {
+          "group": "dev.siroshun.codec4j",
+          "module": "codec4j-io-gzip",
+          "version": {
+            "requires": "0.2.0-beta.6"
+          }
+        },
+        {
+          "group": "dev.siroshun.configapi",
+          "module": "configapi-serialization-record",
+          "version": {
+            "requires": "5.0.0-rc.2"
+          }
+        },
+        {
+          "group": "dev.siroshun.configapi",
+          "module": "configapi-format-yaml",
+          "version": {
+            "requires": "5.0.0-rc.2"
+          },
+          "excludes": [
+            {
+              "group": "org.yaml",
+              "module": "snakeyaml"
+            }
+          ]
+        },
+        {
+          "group": "dev.siroshun.event4j",
+          "module": "event4j-tree",
+          "version": {
+            "requires": "4.1.0"
+          }
+        },
+        {
+          "group": "dev.siroshun.mcmsgdef",
+          "module": "mcmsgdef",
+          "version": {
+            "requires": "1.3.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "box-storage-api-6.0.0-rc.9.jar",
+          "url": "box-storage-api-6.0.0-rc.9.jar",
+          "size": 56653,
+          "sha512": "d262d384c1f902fd09c7ca3a430633a6e311c963dda556af8f73dd2d8ff688f2a63b7c1af5e7cbb21a5524d997d8d4bd27caca3d58c3589ca4ba7d95a54279fe",
+          "sha256": "bdc6fb839ab330c9320ca9c4b694ba3b8c7fff8fcc72abe9161bdd0b16e15f75",
+          "sha1": "0cc2abdf39da686a6fa5f0baed8b62d7a2bdadce",
+          "md5": "d39316b0442ee45c3c0c06e348a9a338"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "box-storage-api-6.0.0-rc.9-javadoc.jar",
+          "url": "box-storage-api-6.0.0-rc.9-javadoc.jar",
+          "size": 4278628,
+          "sha512": "1cf7e54890d454ac121c2bdc801a4bfb456d1a21eedd5bd65f65536dd856e0c623dd415cc2b2a3b95fb58ddfd2c59149361dd0138e331b12f654e59bb13acae8",
+          "sha256": "3bcaf9fc8cf56b6bf462b91e21131c9010fdfbd13bdbb1d33beb0ff38bb28adc",
+          "sha1": "819739c88dda68c93e00b8ce922dfee69b73eebd",
+          "md5": "35788a9044ca7444332500cc20d095a5"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "box-storage-api-6.0.0-rc.9-sources.jar",
+          "url": "box-storage-api-6.0.0-rc.9-sources.jar",
+          "size": 23535,
+          "sha512": "374fdc60acb01a1f3db7c28246287d6eda47a1892904bcb230887e6ce61b6e4adbdf641b97d83660eb072013c5746c519d1d4d96b050642c497a4da00325b187",
+          "sha256": "dc1254bdca1adc62af5ae15692e0c92da65461b62a964d3efd7a839ada378494",
+          "sha1": "b09b9647ba3c7d7ad6a80106477a4515922eb319",
+          "md5": "7b3d76f0a96caf2cf33286086c87983c"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.okocraft.box",
+    "module": "box-category-feature",
+    "version": "6.0.0-rc.9",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.2"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "dev.siroshun.configapi",
+          "module": "configapi-format-yaml",
+          "version": {
+            "requires": "5.0.0-rc.2"
+          },
+          "excludes": [
+            {
+              "group": "org.yaml",
+              "module": "snakeyaml"
+            }
+          ]
+        },
+        {
+          "group": "dev.siroshun.event4j",
+          "module": "event4j-tree",
+          "version": {
+            "requires": "4.1.0"
+          }
+        },
+        {
+          "group": "dev.siroshun.mcmsgdef",
+          "module": "mcmsgdef",
+          "version": {
+            "requires": "1.3.0"
+          }
+        },
+        {
+          "group": "io.papermc.paper",
+          "module": "paper-api",
+          "version": {
+            "requires": "26.3.build.262-stable"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "box-category-feature-6.0.0-rc.9.jar",
+          "url": "box-category-feature-6.0.0-rc.9.jar",
+          "size": 53754,
+          "sha512": "f0703ab1598c0279c99b82f63a09d3808c1f1a942d51ca103a1ea2720b27931329149e6574e5b781efb4e62a222ce49902243f882eca48b59579be6bbccf05f9",
+          "sha256": "5f47863e48c073d272d043849f6b3c312f99ac3d0ee6f9c7a2d071bdf9aa74c1",
+          "sha1": "e3dd4827fe7cff4d0ea0cfc5af6dcfde1210d1e8",
+          "md5": "26e1f23a25a189416332876f0b6d152c"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "net.okocraft.box",
+          "module": "box-api",
+          "version": {
+            "requires": "6.0.0-rc.9"
+          }
+        },
+        {
+          "group": "dev.siroshun.configapi",
+          "module": "configapi-serialization-record",
+          "version": {
+            "requires": "5.0.0-rc.2"
+          }
+        },
+        {
+          "group": "dev.siroshun.configapi",
+          "module": "configapi-format-yaml",
+          "version": {
+            "requires": "5.0.0-rc.2"
+          },
+          "excludes": [
+            {
+              "group": "org.yaml",
+              "module": "snakeyaml"
+            }
+          ]
+        },
+        {
+          "group": "dev.siroshun.event4j",
+          "module": "event4j-tree",
+          "version": {
+            "requires": "4.1.0"
+          }
+        },
+        {
+          "group": "dev.siroshun.mcmsgdef",
+          "module": "mcmsgdef",
+          "version": {
+            "requires": "1.3.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "box-category-feature-6.0.0-rc.9.jar",
+          "url": "box-category-feature-6.0.0-rc.9.jar",
+          "size": 53754,
+          "sha512": "f0703ab1598c0279c99b82f63a09d3808c1f1a942d51ca103a1ea2720b27931329149e6574e5b781efb4e62a222ce49902243f882eca48b59579be6bbccf05f9",
+          "sha256": "5f47863e48c073d272d043849f6b3c312f99ac3d0ee6f9c7a2d071bdf9aa74c1",
+          "sha1": "e3dd4827fe7cff4d0ea0cfc5af6dcfde1210d1e8",
+          "md5": "26e1f23a25a189416332876f0b6d152c"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "box-category-feature-6.0.0-rc.9-javadoc.jar",
+          "url": "box-category-feature-6.0.0-rc.9-javadoc.jar",
+          "size": 4156761,
+          "sha512": "001629ae973a535d97359ed2a389297bdcca4af1b13459d1b7f478b0d568d3131325e2cc9a459259d6f82e405e4538c436c34773d1f27e8ff5bede44c698eb20",
+          "sha256": "2f729edb40befe230a8f6380d013e0ebeff0d5dd6faae8e0d09289558f585e40",
+          "sha1": "7ea3dfff84b04840338acba412210d8c914eecab",
+          "md5": "5df93e8e76954fcb538b30800513ba1a"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "box-category-feature-6.0.0-rc.9-sources.jar",
+          "url": "box-category-feature-6.0.0-rc.9-sources.jar",
+          "size": 29323,
+          "sha512": "39a4de61cbabbaa6dc3b3d96cc0aaaefad16c4db47c9d6e54b793f78bbd61078b1c3c0ab5afc6609b13d9682fc74fe03c5c6feecbded6e446bd359b94dabda6c",
+          "sha256": "2f5d378ea7ef50b6945eefe9a5a891c95ac50d90893d2cbaf5c02770462e0b4f",
+          "sha1": "08106516c2d0cc690552411376b02148b0fb3898",
+          "md5": "6224299b29d3a0a5f4bc48493b6c4a08"
+        }
+      ]
+    }
+  ]
+}
