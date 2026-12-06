@@ -55,8 +55,8 @@ public class StatsFeature extends AbstractBoxFeature {
             return;
         }
 
-        this.stockStatisticsProvider = new StockStatisticsProvider(database, operators);
         this.itemStatisticsProvider = new ItemStatisticsProvider(database, operators);
+        this.stockStatisticsProvider = new StockStatisticsProvider(database, operators, this.itemStatisticsProvider);
 
         try {
             this.itemStatisticsProvider.refresh();
@@ -68,7 +68,7 @@ public class StatsFeature extends AbstractBoxFeature {
         this.stockStatisticsMode = new StockStatisticsMode(this.languageProvider, this.stockStatisticsProvider, this.itemStatisticsProvider);
         ClickModeRegistry.register(this.stockStatisticsMode);
 
-        this.updateTask = new StatisticsUpdateTask(this.stockStatisticsProvider, this.itemStatisticsProvider);
+        this.updateTask = new StatisticsUpdateTask(this.itemStatisticsProvider);
         BoxAPI.api().getScheduler().scheduleRepeatingAsyncTask(this.updateTask, Duration.ofMinutes(1), this.updateTask::isRunning);
 
         BoxAPI.api().getListenerSubscriber().subscribe(PlayerCollectItemInfoEvent.class, LISTENER_KEY, event -> BoxEventHandlers.onPlayerCollectItemInfoCollect(event, this.languageProvider, this.stockStatisticsProvider, this.itemStatisticsProvider));
