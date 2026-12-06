@@ -1,7 +1,6 @@
 package net.okocraft.box.feature.craft.model;
 
 import io.papermc.paper.registry.TypedKey;
-
 import org.bukkit.Registry;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.ItemType;
