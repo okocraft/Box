@@ -28,6 +28,7 @@ dependencies {
     api(libs.event4j)
     api(libs.mcmsgdef)
     compileOnlyApi(libs.paper)
+    implementation(libs.configapi.serialization.record)
 
     testImplementation(projects.boxTestSharedClasses)
 }

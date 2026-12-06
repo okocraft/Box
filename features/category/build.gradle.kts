@@ -17,6 +17,8 @@ publication {
 
 dependencies {
     implementation(projects.boxApi)
+
+    testImplementation(projects.boxTestSharedClasses)
 }
 
 tasks.javadoc {

@@ -17,6 +17,7 @@ publication {
 }
 
 dependencies {
+    testImplementation(projects.boxTestSharedClasses)
     compileOnly(projects.boxApi)
     compileOnly(projects.boxGuiFeature)
     compileOnly(libs.lwc)

@@ -16,6 +16,7 @@ publication {
 }
 
 dependencies {
+    implementation(libs.configapi.serialization.record)
     implementation(projects.boxApi)
     implementation(projects.boxItemProvider)
     implementation(projects.boxStorageApi)
