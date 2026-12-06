@@ -6,28 +6,28 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMaps;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.okocraft.box.feature.stats.database.operator.StatisticsOperators;
-import net.okocraft.box.feature.stats.database.operator.StockStatisticsTableOperator;
+import net.okocraft.box.feature.stats.database.operator.StockStatisticsOperator;
 import net.okocraft.box.feature.stats.model.StockStatistics;
 import net.okocraft.box.storage.implementation.database.database.Database;
 import org.jetbrains.annotations.NotNullByDefault;
 import org.jetbrains.annotations.Nullable;
 
 import java.sql.Connection;
-import java.sql.SQLException;
 import java.time.Duration;
-import java.util.Set;
 import java.util.UUID;
 
 @NotNullByDefault
 public class StockStatisticsProvider {
 
-    private final Cache<UUID, Int2ObjectMap<StockStatistics>> cache = CacheBuilder.newBuilder().expireAfterAccess(Duration.ofMinutes(15)).build();
+    private final Cache<UUID, Int2ObjectMap<StockStatistics>> cache = CacheBuilder.newBuilder().expireAfterWrite(Duration.ofMinutes(1)).build();
     private final Database database;
-    private final StockStatisticsTableOperator operator;
+    private final StockStatisticsOperator operator;
+    private final ItemStatisticsProvider itemStatisticsProvider;
 
-    public StockStatisticsProvider(Database database, StatisticsOperators operators) {
+    public StockStatisticsProvider(Database database, StatisticsOperators operators, ItemStatisticsProvider itemStatisticsProvider) {
         this.database = database;
-        this.operator = operators.stockStatisticsTableOperator();
+        this.operator = operators.stockStatisticsOperator();
+        this.itemStatisticsProvider = itemStatisticsProvider;
     }
 
     @SuppressWarnings("deprecation")
@@ -36,7 +36,9 @@ public class StockStatisticsProvider {
 
         Int2ObjectMap<StockStatistics> statisticsByItemId = new Int2ObjectOpenHashMap<>();
         try (Connection connection = this.database.getConnection()) {
-            this.operator.selectRecordsByUuid(connection, uuid, statisticsByItemId::put);
+            this.operator.selectRecordsByUuid(connection, uuid, (itemId, amount, rank) ->
+                statisticsByItemId.put(itemId, new StockStatistics(amount, rank, this.calculatePercentage(itemId, amount)))
+            );
         }
 
         Int2ObjectMap<StockStatistics> unmodifiable = Int2ObjectMaps.unmodifiable(statisticsByItemId);
@@ -57,18 +59,17 @@ public class StockStatisticsProvider {
         return this.load(uuid);
     }
 
-    public void refresh(Set<UUID> uuids) throws SQLException {
-        this.cache.invalidateAll(uuids);
-
-        try (Connection connection = this.database.getConnection()) {
-            var ids = this.database.operators().stockHolderTable().getExistingStockHolderIds(connection, uuids);
-            if (!ids.isEmpty()) {
-                this.operator.updateTableRecordsByStockIds(connection, ids);
-            }
-        }
-    }
-
     public void clearAllCache() {
         this.cache.invalidateAll();
+    }
+
+    private float calculatePercentage(int itemId, int amount) {
+        long total = this.itemStatisticsProvider.getTotalAmountByItemId(itemId);
+        if (total <= 0 || amount <= 0) {
+            return 0.0f;
+        }
+        // The item total is refreshed periodically, so clamp in case it lags behind the stock amount.
+        float percentage = Math.min(100.0f, (float) (amount * 100.0 / total));
+        return Math.round(percentage * 100.0f) / 100.0f;
     }
 }

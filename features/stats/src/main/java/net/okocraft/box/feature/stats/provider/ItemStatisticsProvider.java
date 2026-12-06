@@ -49,7 +49,7 @@ public class ItemStatisticsProvider {
 
         try (Connection connection = this.database.getConnection()) {
             this.operator.selectTotalAmountByItemId(connection, (itemId, amount) -> {
-                totalAmountByItemId.put(itemId, amount.intValue());
+                totalAmountByItemId.put(itemId.intValue(), amount.longValue());
                 newTotalAmount.addAndGet(amount);
             });
         }
