@@ -1,6 +1,18 @@
 plugins {
-    alias(libs.plugins.aggregated.javadoc.collector)
-    alias(libs.plugins.mavenPublication)
+    alias(libs.plugins.javaLib)
+}
+
+jdk { release = 25 }
+tests {
+    junit(libs.junit.bom)
+}
+
+publication {
+    description = "Box: the category feature."
+    github("okocraft/Box")
+    gplV3()
+    developer("Siroshun09")
+    developer("lazy_gon")
 }
 
 dependencies {

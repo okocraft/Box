@@ -1,15 +1,19 @@
 plugins {
-    alias(libs.plugins.aggregated.javadoc.collector)
-    alias(libs.plugins.mavenPublication)
+    alias(libs.plugins.javaLib)
 }
 
-repositories {
-    maven {
-        url = uri("https://maven.playpro.com/")
-        mavenContent {
-            includeGroup(libs.coreprotect.get().module.group)
-        }
-    }
+jdk { release = 25 }
+tests {
+    junit(libs.junit.bom)
+    mockito(libs.mockito)
+}
+
+publication {
+    description = "Box: the auto-store feature."
+    github("okocraft/Box")
+    gplV3()
+    developer("Siroshun09")
+    developer("lazy_gon")
 }
 
 dependencies {

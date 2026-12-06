@@ -1,77 +1,36 @@
-import org.gradle.plugins.signing.Sign
+import org.gradle.api.attributes.Attribute
 
 plugins {
-    alias(libs.plugins.jcommon)
-    alias(libs.plugins.aggregated.javadoc)
-    alias(libs.plugins.mavenPublication)
+    // Applied in the modules: loaded here once, so that the modules share the plugin classes (and Spotless' build service)
+    alias(libs.plugins.javaLib) apply false
+    alias(libs.plugins.jcommon) apply false
+    alias(libs.plugins.paperPlugin) apply false
 }
 
-val isReleaseVersion = !project.version.toString().endsWith("-SNAPSHOT")
-
-if (providers.gradleProperty("skipSigning").isPresent) {
-    subprojects {
-        tasks.withType<Sign>().configureEach {
-            enabled = false
-        }
-    }
+// GitHub Pages serves staging/maven (staging/maven-snapshot for a SNAPSHOT) as the Maven repository of Box.
+// The published modules stage their files in the layout of a Maven repository (maven-publication); this collects them.
+val pagesModules = configurations.dependencyScope("pagesModules")
+val stagedModules = configurations.resolvable("pagesStagedModules") {
+    extendsFrom(pagesModules.get())
+    attributes.attribute(Attribute.of("dev.siroshun.gradle.plugins.publication", String::class.java), "maven-repository")
+}
+val publishedModules = listOf(
+    projects.boxApi,
+    projects.boxStorageApi, projects.boxStorageDatabase, projects.boxStorageYaml,
+    projects.boxAutostoreFeature, projects.boxCategoryFeature, projects.boxCommandFeature, projects.boxCraftFeature,
+    projects.boxGuiFeature, projects.boxNotifierFeature, projects.boxOverflowFeature, projects.boxStatsFeature,
+    projects.boxStickFeature
+)
+dependencies {
+    publishedModules.forEach { add("pagesModules", it) }
 }
 
-aggregatedJavadoc {
-    val dirName = if (isReleaseVersion) "release" else "snapshot"
-    outputDir = rootDir.resolve("staging").resolve(dirName)
-}
-
-jcommon {
-    javaVersion = JavaVersion.VERSION_25
-
-    setupPaperRepository()
-    setupJUnit(libs.junit.bom)
-    setupMockito(libs.mockito)
-
-    commonDependencies {
-        api(libs.configapi.format.yaml) {
-            exclude("org.yaml", "snakeyaml")
-        }
-        api(libs.event4j)
-        api(libs.mcmsgdef)
-        compileOnlyApi(libs.paper)
-        implementation(libs.configapi.serialization.record)
-
-        testImplementation(libs.junit.jupiter)
-        testImplementation(libs.paper)
-        testRuntimeOnly(libs.slf4j.simple)
-        testRuntimeOnly(libs.snakeyaml)
-    }
-
-    jarTask {
-        manifest {
-            attributes(
-                "Implementation-Version" to project.version.toString()
-            )
-        }
-    }
-
-    javadocTask {
-        val opts = options as StandardJavadocDocletOptions
-
-        opts.encoding = Charsets.UTF_8.name()
-        opts.addStringOption("Xdoclint:none", "-quiet")
-        opts.links(
-            "https://jd.papermc.io/paper/${libs.versions.paper.javadoc.get()}/",
-            "https://jd.advntr.dev/api/${libs.versions.adventure.get()}/",
-            //"https://javadoc.io/doc/org.jetbrains/annotations/${libs.versions.annotations.get()}/",
-            "https://siroshun09.github.io/ConfigAPI/${libs.versions.configapi.get()}",
-            "https://siroshun09.github.io/Event4J/${libs.versions.event4j.get()}/"
-        )
-    }
-}
-
-mavenPublication {
-    val dirName = if (isReleaseVersion) "maven" else "maven-snapshot"
-    localRepository(rootProject.projectDir.resolve("staging").resolve(dirName))
-    description("A Paper plugin to provide virtual containers that can store 2.1 billion items per item.")
-    gplV3License()
-    developer("Siroshun09")
-    developer("lazy_gon")
-    github("okocraft/Box")
+tasks.register<Sync>("publishToPages") {
+    group = "publishing"
+    description = "Collects the published modules into staging/maven (staging/maven-snapshot for a SNAPSHOT), the Maven repository on GitHub Pages."
+    from(stagedModules)
+    val dirName = if (project.version.toString().endsWith("-SNAPSHOT")) "maven-snapshot" else "maven"
+    into(layout.projectDirectory.dir("staging/$dirName"))
+    // Sync would remove the other versions that are already there.
+    preserve { include("**") }
 }

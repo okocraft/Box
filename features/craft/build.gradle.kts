@@ -1,9 +1,19 @@
 plugins {
-    alias(libs.plugins.aggregated.javadoc.collector)
-    alias(libs.plugins.mavenPublication)
+    alias(libs.plugins.javaLib)
+}
+
+jdk { release = 25 }
+
+publication {
+    description = "Box: the craft feature."
+    github("okocraft/Box")
+    gplV3()
+    developer("Siroshun09")
+    developer("lazy_gon")
 }
 
 dependencies {
+    implementation(libs.configapi.serialization.record)
     implementation(projects.boxApi)
     implementation(projects.boxGuiFeature)
 }
