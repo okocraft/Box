@@ -1,30 +1,56 @@
 plugins {
-    alias(libs.plugins.bundler)
-    alias(libs.plugins.run.server)
+    alias(libs.plugins.paperPlugin)
+}
+
+repositories {
+    mavenCentral()
+}
+
+tests {
+    junit(libs.junit.bom)
+    mockito(libs.mockito)
+}
+
+paperPlugin {
+    paper(libs.paper)
+    paperDescriptor()
+    jarName = "Box-${project.version}"
 }
 
 dependencies {
-    rootProject.childProjects.values
-        .filterNot { project -> project.name == "box-data-generator" }
-        .filterNot { project -> project.name == "box-bundle" }
-        .filterNot { project -> project.name == "box-test-shared-classes" }
-        .forEach { project -> implementation(project) }
-}
+    implementation(projects.boxApi)
+    implementation(projects.boxCore)
+    implementation(projects.boxItemProvider)
+    implementation(projects.boxStorageApi)
+    implementation(projects.boxStorageDatabase)
+    implementation(projects.boxStorageYaml)
+    implementation(projects.boxAutostoreFeature)
+    implementation(projects.boxBemodeFeature)
+    implementation(projects.boxCategoryFeature)
+    implementation(projects.boxCommandFeature)
+    implementation(projects.boxCraftFeature)
+    implementation(projects.boxGuiFeature)
+    implementation(projects.boxNotifierFeature)
+    implementation(projects.boxOverflowFeature)
+    implementation(projects.boxStatsFeature)
+    implementation(projects.boxStickFeature)
 
-bundler {
-    copyToRootBuildDirectory("Box-${project.version}")
-    replacePluginVersionForPaper(project.version)
+    testImplementation(projects.boxTestSharedClasses)
 }
-
-val mcVersion = libs.versions.paper.asProvider().get().replaceAfter(".build", "").removeSuffix(".build")
 
 tasks {
+    // VersionCommand reads the version from the manifest of the plugin jar.
+    jar {
+        manifest {
+            attributes("Implementation-Version" to project.version.toString())
+        }
+    }
+
     shadowJar {
         mergeServiceFiles()
     }
 
     runServer {
-        minecraftVersion(mcVersion)
         systemProperty("com.mojang.eula.agree", "true")
         systemProperty("paper.disablePluginRemapping", "true")
     }

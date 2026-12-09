@@ -9,9 +9,9 @@ import java.util.Set;
 public record RecipeConfig(
     @Comment("""
         The list to disable default recipes.
-        
+
         Example setting:
-        
+
         disabled-recipes:
           - "minecraft:crossbow"
         """)
@@ -19,7 +19,7 @@ public record RecipeConfig(
 
     @Comment("""
         The list to create custom recipes in Box
-        
+
         custom-recipes:
           - ingredients: # the name of the item to be used as an ingredient. (1~9 items, "air" will be empty slot)
               - WHITE_CONCRETE_POWDER

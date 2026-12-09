@@ -1,3 +1,13 @@
+plugins {
+    `java-library`
+    alias(libs.plugins.jcommon)
+}
+
+jdk { release = 25 }
+tests {
+    junit(libs.junit.bom)
+}
+
 dependencies {
     compileOnly(projects.boxApi)
     compileOnly(projects.boxItemProvider)

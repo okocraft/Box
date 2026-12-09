@@ -1,13 +1,13 @@
 package net.okocraft.box.feature.autostore.command;
 
 import it.unimi.dsi.fastutil.ints.IntImmutableList;
+import net.kyori.adventure.text.Component;
 import net.okocraft.box.api.BoxAPI;
+import net.okocraft.box.api.model.item.BoxItem;
 import net.okocraft.box.api.model.manager.ItemManager;
 import net.okocraft.box.feature.autostore.event.AutoStoreSettingChangeEvent;
 import net.okocraft.box.feature.autostore.setting.AutoStoreSetting;
 import net.okocraft.box.test.shared.event.EventCollector;
-import net.okocraft.box.api.model.item.BoxItem;
-import net.kyori.adventure.text.Component;
 import org.bukkit.command.CommandSender;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;

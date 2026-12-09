@@ -24,4 +24,3 @@ public interface BoxUser {
      */
     @NotNull Optional<String> getName();
 }
-

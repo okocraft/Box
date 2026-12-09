@@ -1,28 +1,24 @@
 plugins {
-    `java-library`
-    alias(libs.plugins.bundler)
-    alias(libs.plugins.run.server)
+    alias(libs.plugins.paperPlugin)
 }
 
 group = "net.okocraft.box.datagenerator"
 version = "1.0"
 
 val previousMinecraftVersion = "26.2"
-val minecraftVersion = "26.3"
 
 repositories {
     mavenCentral()
 }
 
-dependencies {
-    compileOnly(libs.paper)
-
-    implementation(projects.boxCategoryFeature)
-    implementation(projects.boxItemProvider)
+paperPlugin {
+    paper(libs.paper)
+    jarName = "box-data-generator-${project.version}"
 }
 
-bundler {
-    replacePluginVersionForBukkit(version, minecraftVersion)
+dependencies {
+    implementation(projects.boxCategoryFeature)
+    implementation(projects.boxItemProvider)
 }
 
 tasks {
@@ -37,7 +33,6 @@ tasks {
     }
 
     runServer {
-        minecraftVersion(minecraftVersion)
         systemProperty("com.mojang.eula.agree", "true")
         systemProperty("paper.disablePluginRemapping", "true")
         systemProperty("net.okocraft.box.datagenerator.auto-stop", "true")
