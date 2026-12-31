@@ -1,0 +1,150 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "net.okocraft.box",
+    "module": "box-storage-api",
+    "version": "6.0.0-rc.10",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.9.3"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "box-storage-api-6.0.0-rc.10.jar",
+          "url": "box-storage-api-6.0.0-rc.10.jar",
+          "size": 56627,
+          "sha512": "00e9dba8b2bfe9f7b0d43f2898e6e6a644ae56971a9a4d4078da29a8ff29834b348e8885e913c17763617bd19b2ce1d3e125c4fbbd3faf2bda9d657602287407",
+          "sha256": "ce95a33683ecc0168e76ebd6f2eff21b38b9d05c28ef751ce5b0de74875d57e9",
+          "sha1": "4eee5828e09aa7d1d0ddc135456dc5968f75451c",
+          "md5": "1cadf7d2986f571459d89f1f3730d05c"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "dev.siroshun.configapi",
+          "module": "configapi-serialization-record",
+          "version": {
+            "requires": "5.0.0-rc.2"
+          }
+        },
+        {
+          "group": "net.okocraft.box",
+          "module": "box-api",
+          "version": {
+            "requires": "6.0.0-rc.10"
+          }
+        },
+        {
+          "group": "net.okocraft.box",
+          "module": "box-item-provider",
+          "version": {
+            "requires": "6.0.0-rc.10"
+          }
+        },
+        {
+          "group": "dev.siroshun.configapi",
+          "module": "configapi-codec",
+          "version": {
+            "requires": "5.0.0-rc.2"
+          }
+        },
+        {
+          "group": "dev.siroshun.codec4j",
+          "module": "codec4j-io-gson",
+          "version": {
+            "requires": "0.2.0-beta.6"
+          },
+          "excludes": [
+            {
+              "group": "com.google.code.gson",
+              "module": "gson"
+            }
+          ]
+        },
+        {
+          "group": "dev.siroshun.codec4j",
+          "module": "codec4j-io-gzip",
+          "version": {
+            "requires": "0.2.0-beta.6"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "box-storage-api-6.0.0-rc.10.jar",
+          "url": "box-storage-api-6.0.0-rc.10.jar",
+          "size": 56627,
+          "sha512": "00e9dba8b2bfe9f7b0d43f2898e6e6a644ae56971a9a4d4078da29a8ff29834b348e8885e913c17763617bd19b2ce1d3e125c4fbbd3faf2bda9d657602287407",
+          "sha256": "ce95a33683ecc0168e76ebd6f2eff21b38b9d05c28ef751ce5b0de74875d57e9",
+          "sha1": "4eee5828e09aa7d1d0ddc135456dc5968f75451c",
+          "md5": "1cadf7d2986f571459d89f1f3730d05c"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "box-storage-api-6.0.0-rc.10-sources.jar",
+          "url": "box-storage-api-6.0.0-rc.10-sources.jar",
+          "size": 23508,
+          "sha512": "c5bb18a055c72efb23abfa38e69592dc36a59f4a994001b27a9f0119bd74859270aa665aa8d7ddfb774759b8a1f0e3aa8e79aaafee902ccb8b2d8acbdbce3cb8",
+          "sha256": "d8f35ad47c2217f4e7a1db350b198b6f61207264b42a707bf64a1e613329339e",
+          "sha1": "1f0dd8781f2c2ac0a54f2141f356749ebb84b8af",
+          "md5": "5170ed132948e5d77911a9f3b254ebe9"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "box-storage-api-6.0.0-rc.10-javadoc.jar",
+          "url": "box-storage-api-6.0.0-rc.10-javadoc.jar",
+          "size": 4278391,
+          "sha512": "ceb4857a238a4fed94e79d3bd9bf0a68be971d59546815e0af390437dfba4564904de12ca12678d5d90c9199a62151df7c8fb1e470a6024cd4aede00a42ee78a",
+          "sha256": "9d18eae72f56f04bd8792348f751d3ce295e24bbfa491db03e813556004dbbcf",
+          "sha1": "1dd7f5ee4baa4e7f730ad1ebc7a4f4012266987f",
+          "md5": "b96a26dba15b9affec26d19d5f141889"
+        }
+      ]
+    }
+  ]
+}
